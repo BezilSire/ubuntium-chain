@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "Space Grotesk";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.625rem;
+
+    --background: 0.98 0.01 240;
+    --foreground: 0.12 0.01 240;
+    --card: 0.96 0.01 240;
+    --card-foreground: 0.12 0.01 240;
+    --popover: 0.96 0.01 240;
+    --popover-foreground: 0.12 0.01 240;
+
+    --primary: 0.5 0.25 260;
+    --primary-foreground: 0.98 0.01 240;
+
+    --secondary: 0.55 0.2 160;
+    --secondary-foreground: 0.98 0.01 240;
+    --muted: 0.92 0.01 240;
+    --muted-foreground: 0.42 0.01 240;
+
+    --accent: 0.62 0.24 120;
+    --accent-foreground: 0.98 0.01 240;
+
+    --destructive: 0.55 0.23 25;
+    --destructive-foreground: 0.98 0.01 240;
+
+    --border: 0.92 0.01 240;
+    --input: 0.92 0.01 240;
+    --ring: 0.5 0.25 260;
+
+    --chart-1: 0.62 0.24 120;
+    --chart-2: 0.5 0.25 260;
+    --chart-3: 0.58 0.22 160;
+    --chart-4: 0.68 0.22 45;
+    --chart-5: 0.64 0.23 15;
+
+    --sidebar: 0.96 0.01 240;
+    --sidebar-foreground: 0.12 0.01 240;
+    --sidebar-primary: 0.5 0.25 260;
+    --sidebar-primary-foreground: 0.98 0.01 240;
+    --sidebar-accent: 0.62 0.24 120;
+    --sidebar-accent-foreground: 0.98 0.01 240;
+    --sidebar-border: 0.92 0.01 240;
+    --sidebar-ring: 0.5 0.25 260;
+  }
+
+  .dark {
+    --background: 0.11 0.01 240;
+    --foreground: 0.98 0.01 240;
+    --card: 0.16 0.02 240;
+    --card-foreground: 0.97 0.01 240;
+    --popover: 0.16 0.02 240;
+    --popover-foreground: 0.97 0.01 240;
+
+    --primary: 0.55 0.24 259;
+    --primary-foreground: 0.98 0.01 240;
+
+    --secondary: 0.45 0.18 160;
+    --secondary-foreground: 0.98 0.01 240;
+    --muted: 0.25 0.01 240;
+    --muted-foreground: 0.65 0.01 240;
+
+    --accent: 0.65 0.22 120;
+    --accent-foreground: 0.12 0.01 240;
+
+    --destructive: 0.55 0.23 25;
+    --destructive-foreground: 0.98 0.01 240;
+
+    --border: 0.22 0.02 240;
+    --input: 0.22 0.02 240;
+    --ring: 0.65 0.22 120;
+
+    --chart-1: 0.65 0.22 120;
+    --chart-2: 0.55 0.24 259;
+    --chart-3: 0.48 0.19 160;
+    --chart-4: 0.7 0.2 45;
+    --chart-5: 0.6 0.21 15;
+
+    --sidebar: 0.16 0.02 240;
+    --sidebar-foreground: 0.97 0.01 240;
+    --sidebar-primary: 0.55 0.24 259;
+    --sidebar-primary-foreground: 0.11 0.01 240;
+    --sidebar-accent: 0.65 0.22 120;
+    --sidebar-accent-foreground: 0.12 0.01 240;
+    --sidebar-border: 0.22 0.02 240;
+    --sidebar-ring: 0.65 0.22 120;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  @font-face {
+    font-family: "Space Grotesk";
+    src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+  }
+
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 16px oklch(var(--accent) / 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .glow-accent:hover {
+    box-shadow: 0 0 24px oklch(var(--accent) / 0.6);
+    transform: translateY(-2px);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+  /* Admin panel utilities */
+  .admin-tab-active {
+    @apply bg-accent/20 text-accent font-semibold;
+  }
+
+  .admin-tab-inactive {
+    @apply text-muted-foreground;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .admin-tab-inactive:hover {
+    @apply text-foreground bg-accent/10;
+  }
+
+  .admin-data-grid {
+    @apply rounded-lg border border-border overflow-hidden;
+  }
+
+  .admin-data-row {
+    @apply border-b border-border p-3 font-mono text-sm text-foreground hover:bg-muted/20 transition-colors;
+  }
+
+  .admin-data-row:last-child {
+    @apply border-b-0;
+  }
+
+  .admin-action-btn {
+    @apply px-2 py-1 rounded text-xs font-medium bg-muted text-foreground hover:bg-accent hover:text-accent-foreground transition-colors;
+  }
+
+  .allocation-card {
+    @apply bg-card border border-accent/40 rounded-lg p-4 hover:border-accent/80 transition-all;
+    box-shadow: 0 0 12px oklch(var(--accent) / 0.15);
+  }
+
+  .allocation-card:hover {
+    box-shadow: 0 0 20px oklch(var(--accent) / 0.25);
+  }
+
+  .vesting-timeline {
+    @apply relative w-full h-12 bg-muted/30 rounded-lg overflow-hidden border border-border;
+  }
+
+  .vesting-phase {
+    @apply absolute h-full flex items-center justify-center text-xs font-mono transition-all;
+  }
+
+  .vesting-cliff {
+    @apply bg-destructive/30 text-destructive;
+  }
+
+  .vesting-release {
+    @apply bg-accent/20 text-accent;
+  }
+
+  .lock-input-group {
+    @apply flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20 transition-all;
+  }
+
+  .lock-input-group input {
+    @apply flex-1 bg-transparent text-foreground outline-none;
+  }
+}

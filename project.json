@@ -1,0 +1,26 @@
+{
+  "overview": "Ubuntium Chain is a blockchain simulation on the Internet Computer featuring the custom Ubuntium ($UBT) coin with a fixed 15M supply, peer-to-peer transfers, on-chain block creation, a faucet with task-gated claims, vesting schedules, coin locking, and an admin control panel.",
+  "features": [
+    "Peer-to-peer $UBT transfers with automatic block creation",
+    "Wallet with QR code receive, address copy, and transaction history linked to block explorer",
+    "Leaderboard showing top UBT holders ranked by balance",
+    "Public /stats page: total faucet claims, per-task stats, unique claimers, community bucket remaining",
+    "Faucet with admin-set tasks and one-claim-per-task enforcement",
+    "Vesting for all allocations (7-month schedule, 3-month cliff)",
+    "Voluntary coin locking by any user",
+    "Admin control panel: task management, bulk airdrop, allocation breakdown",
+    "Fixed 15M $UBT supply: 45% community, 25% treasury, 17.5% team, 7.5% reserve"
+  ],
+  "category": "blockchain-web3",
+  "tags": [
+    "blockchain",
+    "icp",
+    "crypto",
+    "wallet",
+    "faucet",
+    "leaderboard",
+    "defi",
+    "ubuntium"
+  ],
+  "last_updated": "2026-05-07T16:37:28.407Z"
+}

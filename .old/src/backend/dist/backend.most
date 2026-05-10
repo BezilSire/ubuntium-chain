@@ -1,0 +1,130 @@
+// Version: 1.0.0
+type Account__295360109 =
+  {balance : Nat; createdAt : Timestamp__301639476; principal : Principal};
+type AllocationBucket__633834170 =
+  {distributed : Nat; name : Text; total : Nat};
+type Block__717931479 =
+  {
+    hash : Text;
+    index : Nat;
+    nonce : Nat;
+    previousHash : Text;
+    timestamp : Timestamp__301639476;
+    transactions : [Transaction__524338684]
+  };
+type ClaimRecord__647839001 =
+  {claimedAt : Timestamp__301639476; claimedBy : Principal; taskId : Text};
+type CoinLock__436855236 =
+  {
+    amount : Nat;
+    id : Text;
+    lockedAt : Timestamp__301639476;
+    owner : Principal;
+    unlockTime : Timestamp__301639476
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type FaucetTask__881052163 =
+  {
+    active : Bool;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : Text;
+    reward : Nat;
+    title : Text
+  };
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type SelfServeClaimRecord__912835132 = {address : Text; claimedAt : Int};
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__301639476 = Time__900049286;
+type Transaction__524338684 =
+  {
+    amount : Nat;
+    blockIndex : Nat;
+    id : TxId__592716307;
+    memo : ?Text;
+    receiver : Principal;
+    sender : Principal;
+    timestamp : Timestamp__301639476
+  };
+type TxId__592716307 = Text;
+type VestingSchedule__266230084 =
+  {
+    beneficiary : Principal;
+    cliffMonths : Nat;
+    id : Text;
+    released : Nat;
+    startTime : Timestamp__301639476;
+    totalAmount : Nat;
+    vestingMonths : Nat
+  };
+actor {
+  stable accounts :
+    {
+      var root : Node__46230540<Principal, Account__295360109>;
+      var size : Nat__490723111
+    };
+  stable adminHolder :
+    {var root : Node__46230540<Text, Principal>; var size : Nat__490723111};
+  stable allocations :
+    {
+      var root : Node__46230540<Text, AllocationBucket__633834170>;
+      var size : Nat__490723111
+    };
+  stable chain :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Block__717931479]];
+      var elementIndex : Nat__490723111
+    };
+  stable coinLocks :
+    {
+      var root : Node__46230540<Text, CoinLock__436855236>;
+      var size : Nat__490723111
+    };
+  stable faucetClaims :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ClaimRecord__647839001]];
+      var elementIndex : Nat__490723111
+    };
+  stable faucetTasks :
+    {
+      var root : Node__46230540<Text, FaucetTask__881052163>;
+      var size : Nat__490723111
+    };
+  stable selfServeAccounts :
+    {var root : Node__46230540<Text, Nat>; var size : Nat__490723111};
+  stable selfServeClaims :
+    {
+      var root : Node__46230540<Text, SelfServeClaimRecord__912835132>;
+      var size : Nat__490723111
+    };
+  stable selfServeConfig :
+    {
+      var amountPerClaim : Nat;
+      var enabled : Bool;
+      var maxQuota : Nat;
+      var totalClaimed : Nat
+    };
+  stable txList :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__524338684]];
+      var elementIndex : Nat__490723111
+    };
+  stable vestingSchedules :
+    {
+      var root : Node__46230540<Principal, VestingSchedule__266230084>;
+      var size : Nat__490723111
+    }
+};

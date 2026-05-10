@@ -1,0 +1,183 @@
+type VestingSchedule = 
+ record {
+   beneficiary: principal;
+   cliffMonths: nat;
+   id: text;
+   released: nat;
+   startTime: Timestamp;
+   totalAmount: nat;
+   vestingMonths: nat;
+ };
+type TxId = text;
+type Transaction = 
+ record {
+   amount: nat;
+   blockIndex: nat;
+   id: TxId;
+   memo: opt text;
+   receiver: principal;
+   sender: principal;
+   timestamp: Timestamp;
+ };
+type Timestamp = int;
+type TaskStats = 
+ record {
+   claimCount: nat;
+   reward: nat;
+   taskId: text;
+   title: text;
+   totalDistributed: nat;
+ };
+type SelfServeClaimResult = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type SelfServeClaimRecord = 
+ record {
+   address: text;
+   claimedAt: int;
+ };
+type SelfServeAirdropConfig = 
+ record {
+   amountPerClaim: nat;
+   enabled: bool;
+   maxQuota: nat;
+   totalClaimed: nat;
+ };
+type Result_5 = 
+ variant {
+   err: text;
+   ok: Account;
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok: CoinLock;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: Block;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: FaucetTask;
+ };
+type FaucetTask = 
+ record {
+   active: bool;
+   createdAt: Timestamp;
+   description: text;
+   id: text;
+   reward: nat;
+   title: text;
+ };
+type FaucetStatsResult = 
+ record {
+   perTask: vec TaskStats;
+   totalClaimed: nat;
+   uniqueClaimers: nat;
+ };
+type CoinLock = 
+ record {
+   amount: nat;
+   id: text;
+   lockedAt: Timestamp;
+   owner: principal;
+   unlockTime: Timestamp;
+ };
+type ClaimRecord = 
+ record {
+   claimedAt: Timestamp;
+   claimedBy: principal;
+   taskId: text;
+ };
+type ChainStatus = 
+ record {
+   errors: vec text;
+   isValid: bool;
+   latestHash: text;
+   totalBlocks: nat;
+ };
+type Block = 
+ record {
+   hash: text;
+   index: nat;
+   nonce: nat;
+   previousHash: text;
+   timestamp: Timestamp;
+   transactions: vec Transaction;
+ };
+type AllocationBucket = 
+ record {
+   distributed: nat;
+   name: text;
+   total: nat;
+ };
+type AirdropResult = 
+ record {
+   amount: nat;
+   error: opt text;
+   recipient: principal;
+   success: bool;
+ };
+type AirdropEntry = 
+ record {
+   amount: nat;
+   recipient: principal;
+ };
+type Account = 
+ record {
+   balance: nat;
+   createdAt: Timestamp;
+   "principal": principal;
+ };
+service : {
+  claimAdminRole: () -> (Result_3);
+  claimFaucetTask: (taskId: text) -> (Result_5);
+  claimSelfServeAirdrop: (address: text) -> (SelfServeClaimResult);
+  createFaucetTask: (title: text, description: text, reward: nat) -> (Result);
+  deleteFaucetTask: (id: text) -> (Result_3);
+  getAccountByPrincipal: (p: principal) -> (opt Account) query;
+  getAdmin: () -> (principal) query;
+  getAllAccounts: () -> (vec Account) query;
+  getAllTransactions: () -> (vec Transaction) query;
+  getAllocations: () -> (vec AllocationBucket) query;
+  getBlock: (index: nat) -> (opt Block) query;
+  getChain: () -> (vec Block) query;
+  getCoinLocks: () -> (vec CoinLock);
+  getFaucetClaims: () -> (vec ClaimRecord) query;
+  getFaucetStats: () -> (FaucetStatsResult) query;
+  getFaucetTasks: () -> (vec FaucetTask) query;
+  getMyAccount: () -> (Account);
+  getMyAvailableBalance: () -> (nat);
+  getMyTransactions: () -> (vec Transaction);
+  getSelfServeAirdropClaims: () -> (vec SelfServeClaimRecord);
+  getSelfServeAirdropConfig: () -> (SelfServeAirdropConfig) query;
+  getVestingSchedules: () -> (vec VestingSchedule);
+  hasAdmin: () -> (bool) query;
+  isAdmin: () -> (bool) query;
+  lockCoins: (amount: nat, unlockTime: Timestamp) -> (Result_4);
+  releaseVested: () -> (Result_1);
+  setAdmin: (newAdmin: principal) -> (Result_3);
+  setSelfServeAirdropConfig: (enabled: bool, amountPerClaim: nat, maxQuota:
+   nat) -> (Result_3);
+  submitAirdrop: (entries: vec AirdropEntry) -> (vec AirdropResult);
+  transfer: (receiver: principal, amount: nat, memo: opt text) -> (Result_2);
+  unlockCoins: () -> (Result_1);
+  updateFaucetTask: (id: text, title: text, description: text, reward: 
+   nat, active: bool) -> (Result);
+  validateChain: () -> (ChainStatus) query;
+}
